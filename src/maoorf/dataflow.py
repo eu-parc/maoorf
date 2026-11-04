@@ -123,6 +123,11 @@ def _quote(text: str) -> str:
     return '"' + text.replace('"', "#quot;") + '"'
 
 
+def _file_node(node_id: str, name: str) -> str:
+    """Mermaid node for a File Manifest entry, drawn as a document (needs Mermaid >= 11.3)."""
+    return f"{node_id}@{{ shape: doc, label: {_quote(name)} }}"
+
+
 def to_mermaid(instance: dict[str, Any], *, with_mentions: bool = False) -> str:
     """Render the data flow of an OORF instance as a Mermaid flowchart."""
     names = manifest_names(instance)
@@ -146,11 +151,11 @@ def to_mermaid(instance: dict[str, Any], *, with_mentions: bool = False) -> str:
 
     for name in names:
         if name in referenced:
-            lines.append(f"  {file_ids[name]}[({_quote(name)})]:::file")
+            lines.append(f"  {_file_node(file_ids[name], name)}")
     unused = [name for name in names if name not in referenced]
     if unused:
         lines.append(f"  subgraph unused[{_quote('Not referenced by any module')}]")
-        lines.extend(f"    {file_ids[name]}[({_quote(name)})]:::file" for name in unused)
+        lines.extend(f"    {_file_node(file_ids[name], name)}" for name in unused)
         lines.append("  end")
 
     for i, u in enumerate(found):
@@ -174,6 +179,9 @@ def to_mermaid(instance: dict[str, Any], *, with_mentions: bool = False) -> str:
         for owner, name in sorted(mentioned):
             lines.append(f"  {module_ids[owner]} -.-|mentions| {file_ids[name]}")
 
+    if file_ids:
+        # the @{ } shape syntax does not take the :::class shorthand
+        lines.append(f"  class {','.join(file_ids.values())} file")
     lines += [
         "  classDef module fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a",
         "  classDef file fill:#fef3c7,stroke:#b45309,color:#78350f",
@@ -189,7 +197,7 @@ def to_markdown(instance: dict[str, Any], source: Path, *, with_mentions: bool =
         f"# Data flow: {study}",
         "",
         f"Generated from `{source.as_posix()}` by `python -m maoorf.dataflow`.",
-        "Rectangles are reporting modules, cylinders are File Manifest entries, "
+        "Rectangles are reporting modules, document shapes are File Manifest entries, "
         "and red parallelograms are inputs or outputs that do not refer to a File Manifest entry.",
     ]
     if with_mentions:
