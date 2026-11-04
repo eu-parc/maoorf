@@ -13,6 +13,7 @@ default_range: string
 imports:
 - linkml:types
 - ./types
+- ./entities
 classes:
   DAPRM:
     abstract: true
@@ -29,6 +30,20 @@ classes:
       assays often do not fit well into predefined boxes.'
     exact_mappings:
     - oecd_oorf_2023:3
+    slot_usage:
+      outputs:
+        description: 'Outputs and Supporting Files (maoorf extension)
+
+
+          Data objects produced by this module, such as processed count tables or
+          sample QC lists. Not part of OORF 2023, which has no outputs section in the
+          DAPRMs; it is added so that the flow of data objects from a DAPRM into the
+          DARMs can be traced.'
+        recommended: false
+        annotations:
+          oorf_extension: "true"
+    slots:
+    - outputs
     attributes:
       type:
         description: Module type discriminator for the Data Acquisition and Processing
@@ -114,6 +129,9 @@ slots:
     comments:
     - Provide the data object(s) that will be used as input for the analysis. List
       data object name(s) in the file manifest tab.
+    range: DataObjectUsage
+    multivalued: true
+    inlined_as_list: true
     recommended: true
   metadata_input:
     description: 'Metadata Input(s)
@@ -123,6 +141,9 @@ slots:
     comments:
     - Provide the metadata object(s) that will be used as input for the analysis.
       List data object name(s) in the file manifest tab.
+    range: DataObjectUsage
+    multivalued: true
+    inlined_as_list: true
     recommended: true
   output_and_supporting_files:
     description: 'Output and Supporting Files
@@ -139,6 +160,9 @@ slots:
     comments:
     - The operator should use the File Manifest tab to describe any outputs or supplementary
       files associated with the analysis described in this reporting module.
+    range: DataObjectUsage
+    multivalued: true
+    inlined_as_list: true
     recommended: true
   type:
     description: Module type discriminator for the Data Acquisition and Processing

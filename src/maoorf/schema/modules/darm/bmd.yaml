@@ -98,8 +98,6 @@ classes:
           Provide the name of the input data object(s)
         comments:
           - Provide the data object(s) that will be used as input for the BMD analysis. List data object name(s) in the file manifest tab.
-        exact_mappings:
-          - oecd_oorf_2023:4.3.1.1
       metadata_input:
         description: |-
           Metadata Input
@@ -107,8 +105,6 @@ classes:
           Provide the name of the input metadata object(s)
         comments:
           - Provide the metadata object(s) that will be used as input for the DAM analysis. List data object name(s) in the file manifest tab.
-        exact_mappings:
-          - oecd_oorf_2023:4.3.1.2
 
   BMDSoftwareDocumentation:
     is_a: SoftwareDocumentation
@@ -384,7 +380,3 @@ classes:
       Outputs and supporting files for BMD analysis.
     exact_mappings:
       - oecd_oorf_2023:4.3.7
-    slot_usage:
-      output_and_supporting_files:
-        exact_mappings:
-          - oecd_oorf_2023:4.3.7.1

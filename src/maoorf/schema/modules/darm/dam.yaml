@@ -89,8 +89,6 @@ classes:
           Provide the name of the input data object(s)
         comments:
           - Provide the data object(s) that will be used as input for the DAM analysis. List data object name(s) in the file manifest tab.
-        exact_mappings:
-          - oecd_oorf_2023:4.1.1.1
       metadata_input:
         description: |-
           Metadata Inputs(s)
@@ -98,8 +96,6 @@ classes:
           Provide the name of the input metadata object(s)
         comments:
           - Provide the metadata object(s) that will be used as input for the DAM analysis. List data object name(s) in the file manifest tab.
-        exact_mappings:
-          - oecd_oorf_2023:4.1.1.2
 
   DAMSoftwareDocumentation:
     is_a: SoftwareDocumentation
@@ -250,7 +246,3 @@ classes:
       Outputs and supporting files for DAM analysis.
     exact_mappings:
       - oecd_oorf_2023:4.1.6
-    slot_usage:
-      output_and_supporting_files:
-        exact_mappings:
-          - oecd_oorf_2023:4.1.6.1

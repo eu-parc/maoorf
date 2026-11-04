@@ -2,7 +2,7 @@ id: https://w3id.org/eu-parc/maoorf/core/entities
 name: maoorf_entities
 title: OORF Shared Entities
 description: >-
-  Shared entities used across OORF modules, including FileManifestEntry, SoftwareDocumentation, and AssayExperimentalDesign
+  Shared entities used across OORF modules, including FileManifestEntry, DataObjectUsage, SoftwareDocumentation, and AssayExperimentalDesign
 license: MIT
 
 prefixes:
@@ -40,8 +40,8 @@ classes:
         description: |-
           FILE NAME
 
-          The file name or identifier of the data object, script, or supporting file included in the submission package.
-        recommended: true
+          The file name or identifier of the data object, script, or supporting file included in the submission package. Data inputs, metadata inputs and outputs of the reporting modules refer to file manifest entries by this name.
+        identifier: true
         exact_mappings:
           - oecd_oorf_2023:FileManifest.file_name
       md5_checksum:
@@ -51,6 +51,29 @@ classes:
           For large files, we encourage the use of MD5 checksums to ensure integrity of the transferred data files.
         exact_mappings:
           - oecd_oorf_2023:FileManifest.md5_checksum
+
+  DataObjectUsage:
+    description: |-
+      Data Object Usage
+
+      Use of a data object from the File Manifest by a reporting module, as a data input, metadata input or output/supporting file. The `file` refers to the File Manifest entry; the `label` describes the role the file plays in this module (e.g. "BMD output genes"). This differs from the File Manifest `file_description`, which describes the file itself.
+    comments:
+      - "When rendered back into an OORF 2023 workbook cell, a list of data object usages is written as `label: file, label: file`."
+      - An item without `file` keeps free text that does not (yet) correspond to a File Manifest entry.
+    attributes:
+      file:
+        description: |-
+          File
+
+          File name of the data object, as listed in the File Manifest.
+        range: FileManifestEntry
+        inlined: false
+        recommended: true
+      label:
+        description: |-
+          Label
+
+          Role of the data object in this module, or free text that does not correspond to a File Manifest entry.
 
   SoftwareDocumentation:
     description: |-

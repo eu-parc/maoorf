@@ -109,8 +109,6 @@ classes:
           Data used as input
 
           Data used as input for enrichment analysis.
-        exact_mappings:
-          - oecd_oorf_2023:8.2.1
     attributes:
       methods_used_to_produce_input:
         description: |-
@@ -244,7 +242,3 @@ classes:
       Outputs and supporting files for enrichment analysis.
     exact_mappings:
       - oecd_oorf_2023:8.6
-    slot_usage:
-      output_and_supporting_files:
-        exact_mappings:
-          - oecd_oorf_2023:8.6.1

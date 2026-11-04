@@ -79,7 +79,10 @@ nav:
           - 4.3 Benchmark Dose (BMD): elements/classes/BMDDARM.md
           - 8. Enriched Pathways (EBP Draft): elements/classes/EBPDARM.md
       - File Manifest: elements/classes/FileManifestEntry.md
+      - Data Object Usage: elements/classes/DataObjectUsage.md
       - Full A-Z Element Index: elements/index.md
+  - Examples:
+      - "Data flow: RH010": dataflow-rh010.md
   - About: about.md
 
 exclude_docs: |

@@ -116,13 +116,6 @@ classes:
       Input for multivariate statistical analysis, in the form of processed omics data.
     exact_mappings:
       - oecd_oorf_2023:4.2.1
-    slot_usage:
-      data_input:
-        exact_mappings:
-          - oecd_oorf_2023:4.2.1.1
-      metadata_input:
-        exact_mappings:
-          - oecd_oorf_2023:4.2.1.2
 
   MVASoftwareDocumentation:
     is_a: SoftwareDocumentation
@@ -391,5 +384,3 @@ classes:
           2. If supervised methods used, output of the supervised method including plots (e.g. PLS scores, loadings/weights, regression coefficients, proportion of variance in outcome explained by the model)
           3. If validation performed, validation statistics (Q2, error rate, etc.)
           4. If feature selection was performed, list of features selected by the method including a. Feature importance (e.g. VIP value) b. Feature significance (e.g. p-value, if available)
-        exact_mappings:
-          - oecd_oorf_2023:4.2.9.1

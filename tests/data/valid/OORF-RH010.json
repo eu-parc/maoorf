@@ -1,0 +1,663 @@
+{
+  "ssrm": {
+    "study_identifiers": {
+      "abstract": "Transcriptomics offers a powerful means to characterize early molecular effects preceding toxicity. As the liver is an important organ in chemically-induced toxicity, we exposed primary human hepatocytes (PHH) for 24 hrs to a set of chemicals, including both carcinogens and non-carcinogens with various modes of action, in multiple concentrations. Lysates were processed using TempO-Seq RNA sequening using the whole transcriptome probe panel. After quality control steps of the raw count data, DESEq2 differential gene expression analysis was performed. We utilized a module-based framework, using functionally enriched gene co-expression networks previously developed as TXG-MAPr tool- a toxicogenomics map of PHHs consisting of 398 functionally annotated gene co-expression modules (Callegaro et al., 2021). Module eigengene scores (EGs) were calculated using gene log2 fold changes, providing a quantitative measure of module perturbation. Functional interpretations of chemically-induced effects were guided by the module annotations and enrichment analyses provided by TXG-MAPr tool. BMD analysis was performed to identify the most sensitive modules.",
+      "study_identifier": "RH010",
+      "standardised_toxicology_dataset": "Not applicable",
+      "complete_omics_dataset": "BioStudies S-RHER5"
+    },
+    "study_rationale": {
+      "background_information": "Toxicogenomics, the study of transcriptome responses in toxicology, is a promising tool for a comprehensive analysis of toxicity to enable mechanism-based risk assessment.",
+      "objectives": "Generation of whole transcriptome TempO-Seq samples of chemically perturbed PHH cells to gain mechanistic insights into the chemical's toxicity by projecting the data on an existing WGCNA structure.",
+      "test_item": {
+        "test_item_name": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "test_item_cas": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "test_item_smiles": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "test_item_iupac_name": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "test_item_sources_of_identifiers": "File Manifest: RH010_TERM_TestItem.xlsx"
+      },
+      "test_system_characteristics_in_vivo": {
+        "species": "NOT IN VIVO STUDY",
+        "strain": "NOT IN VIVO STUDY",
+        "sex": "NOT IN VIVO STUDY",
+        "age": "NOT IN VIVO STUDY"
+      },
+      "test_system_characteristics_in_vitro": {
+        "cell_type": "Primary human hepatocytes (PHH)",
+        "species_of_origin": "Homo sapiens"
+      },
+      "study_design": {
+        "dose_levels": "Five to seven concentrations were included for each test item. File Manifest: RH010_DAM_Metadata.txt",
+        "dose_intervals": "Each test item was used for single exposure of 24 hours.",
+        "number_of_biological_replicates_per_treatment_condition": "Three biological replicates were included for each test item.",
+        "timetable_sample_collection": "Samples were collected after 24 hours of chemical exposure for each test item."
+      },
+      "treatment_conditions": {
+        "route_of_administration": "Addition of diluted chemical to cell culture medium.",
+        "identity_of_vehicle": "Each test item was used with a final DMSO concentration of 0.1% in cell culture medium. File Manifest: RH010_DAM_Metadata.txt"
+      },
+      "sample_collection": {
+        "type_of_biological_sample_for_omics": "In vitro generated cell lysate.",
+        "sample_preservation_method": "Freezing at -80 degrees Celcius."
+      }
+    },
+    "data_acquisition_and_processing": {
+      "daprm_modules": "DAPRM - RNA-seq",
+      "omics_technology_manufacturer_and_model": "TempO-Seq platform by Bioclavis. Whole transcriptome probe panel version 2.0 with standard attenuators sequenced on the Illumina NovaSeqX.",
+      "description_and_rationale_for_data_acquisition_approach": "We aimed to gain mechanistic insight into toxicity caused by chemicals using chemically perturbed PHH cells and whole transcriptome data. To acquire this data, we performed chemical exposures in vitro, cell lysis and performed TempO-Seq (Bioclavis, whole transcriptome probe panel version 2.0 with standard attenuators).",
+      "sample_preparation_method": "Cell lysis of chemically perturbed cells.",
+      "demonstration_of_quality_of_analysis": "Fastq files are obtained  from sequencing TempO-Seq produced libraries. These files are aligned to a TempO-Seq reference probe sequences which result in the generation of a count table in which each row represents a gene (probe) and each column represents a sample. For each sample the following QC metrics have to be calculated: (a) the percentage of mapped reads, (b) the number of probes (genes) with at least one count, (c) the number of probes (genes) capturing 80% of the total number of reads for the sample. Positive and negative controls should be run and a PCA analysis should be run to evaluate the clustering of samples and controls. If more than one PCR plates has been used during the sample processing, the correlation between the positive controls should be evaluate to rule out batch effect (expected R2 on the log-transformed counts > 0.9). Correlation between BioClavis internal controls > 0.9 measured as R2. Signal to noise calculated as the ratio between the mapped reads of the BioClavis internal positive and negative control > 20:1. Percentage of mapped reads in the BioClavis internal positive control >80%)"
+    },
+    "data_analysis": {
+      "darm_modules": "DARM - DAM, DARM-BMD",
+      "description_and_rationale_for_data_analysis_approach": "We calculated differentially expressed genes (DAM) in chemically perturbed samples and used log2fc values as input for TXG-MAPr tool to calculate individual module eigengene score (EGs) of previously built PHH co-expressed gene modules. We used module annotations provided by TXG-MAPr tool for for biological interpretation."
+    }
+  },
+  "term": {
+    "study_rationale": {
+      "background_information": "Toxicogenomics, the study of transcriptome responses in toxicology, is a promising tool for a comprehensive analysis of toxicity to enable mechanism-based risk assessment.",
+      "objectives": "Generation of whole transcriptome TempO-Seq samples of chemically perturbed PHH cells for biological insight into the chemical's mode of action in causing toxicity.",
+      "test_guideline_compliance": "Not applicable.",
+      "mechanistic_understanding": "The approach aims to provide mechanistic insight into the cellular processes in PHH after exposure to specific chemicals.",
+      "model_selection": {
+        "in_vivo_species_model_and_tissue_rationale": "NOT IN VIVO STUDY",
+        "species_and_strain_rationale": "NOT IN VIVO STUDY",
+        "in_vitro_relevance": "PHH is a human-relevant in vitro liver test system for modeling hepatic metabolism and toxicity. PHH closely mimic human liver tissue with high metabolic enzyme activity and liver-specific functions, making them the gold standard for human liver studies."
+      },
+      "dose_concentration_level_and_interval_selection": "Chemicals were screened at 0.1% DMSO where cell viability was at least 80%. For carcinogenic chemicals, the in vitro human equivalent of the rodent tumour LOAEL was incorporated into the concentration range tested.",
+      "route_of_administration": "Addition of diluted chemical to cell culture medium.",
+      "time_point_selection": "We selected 24 hours as time point, because gene expression responses are expected to be delayed compared to the start of exposure for many reasons (e.g. chemical uptake). Tipping points in adaptive stress response pathways may take some time while we are still capturing early events resulting from activation of signalling cascades.",
+      "samples_and_replicates": {
+        "biological_replicate_number": "Three biological replicates were used per treatment condition as this is the conventional amount required to claim statistical power in downstream analysis. File Manifest: RH010_DAM_Metadata.txt",
+        "number_of_technical_and_analytical_replicates": "One technical replicate was used for treatment conditions while several control samples in each biological replicate were included. File Manifest: RH010_DAM_Metadata.txt"
+      }
+    },
+    "test_and_control_items": {
+      "test_item_name": "File Manifest: RH010_TERM_TestItem.xlsx",
+      "formulation_composition": {
+        "substances_in_mixture": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "relative_proportions_of_substances": "File Manifest: RH010_TERM_TestItem.xlsx"
+      },
+      "preparation_of_test_item_composition": {
+        "concentration_of_test_item": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "concentration_of_diluents": "Test items soluable in DMSO were dissolved in 100% DMSO. Test item soluable in water were dissolved on the day of exposure directly in medium. Chemical stocks had identical freeze thaw cycles for each replicate to minimize variability. DMSO is stored in the dark at room temperature."
+      },
+      "physicochemical_properties": {
+        "appearance_physical_state_colour": "UNKNOWN",
+        "molecular_weight": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "melting_point_freezing_point": "UNKNOWN",
+        "boiling_point": "UNKNOWN",
+        "ph": "UNKNOWN",
+        "viscosity": "UNKNOWN",
+        "density": "UNKNOWN",
+        "vapour_pressure": "UNKNOWN",
+        "partition_coefficient": "UNKNOWN",
+        "water_solubility": "UNKNOWN",
+        "fat_solubility": "UNKNOWN",
+        "particle_size_distribution": "NA",
+        "additional_physicochemical_information": "UNKNOWN"
+      },
+      "chemical_stability": {
+        "stability_in_organic_solvents": "UNKNOWN",
+        "stability_thermal_sunlight_metals": "UNKNOWN",
+        "stability_dissociation_constant": "UNKNOWN"
+      },
+      "commercial_source": {
+        "vendor": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "manufacture_id": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "lot_batch_number": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "purity": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "salt_form": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "expiration_date": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "storage": "File Manifest: RH010_TERM_TestItem.xlsx"
+      },
+      "test_item_specific_identifiers": {
+        "cas": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "smiles": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "iupac_name": "File Manifest: RH010_TERM_TestItem.xlsx"
+      }
+    },
+    "test_system_characteristics": {
+      "general_characteristics_in_vivo": {
+        "animal_species": "NOT IN VIVO STUDY",
+        "strain": "NOT IN VIVO STUDY",
+        "sex": "NOT IN VIVO STUDY",
+        "age_during_study": "NOT IN VIVO STUDY",
+        "developmental_stage": "NOT IN VIVO STUDY",
+        "individual_weights_lengths_at_start": "NOT IN VIVO STUDY",
+        "supplier": "NOT IN VIVO STUDY",
+        "interventions_before_or_during_experiment": "NOT IN VIVO STUDY",
+        "quality_criteria_before_use": "NOT IN VIVO STUDY",
+        "health_status_and_acclimation": "NOT IN VIVO STUDY",
+        "randomisation_of_animals_to_groups": "NOT IN VIVO STUDY",
+        "other": "NA"
+      },
+      "general_characteristics_in_vitro": {
+        "cell_type": "Primary human hepatocytes (PHH)",
+        "origin": "Homo sapiens/liver",
+        "cell_passage_number": "Not applicable, cells are directly used after thawing",
+        "differentiation_stage": "PHH are primary cells and do not require differentiation",
+        "absence_of_mycoplasma": "Not APPLICABLE",
+        "metabolic_competence": "RH010_BioIVT_PHH_characteristics.pdf",
+        "supplier": "PHH-LIVERPOOL, 10-donor mixed gender pooled cryoplateable human hepatocytes; Bio-IVT; Lot SWY, Product: X008001",
+        "quality_criteria_before_use": "Viability using trypan blue exclusion after thawing >70%. Visual confirmation: cudoidal monolayer with clear cell to cell contact"
+      },
+      "housing_and_husbandry_in_vivo": {
+        "type_of_facility": "NOT IN VIVO STUDY",
+        "type_of_cage_or_housing": "NOT IN VIVO STUDY",
+        "bedding_material": "NOT IN VIVO STUDY",
+        "number_of_cage_companions": "NOT IN VIVO STUDY",
+        "tank_shape_and_material": "NOT IN VIVO STUDY",
+        "breeding_programme": "NOT IN VIVO STUDY",
+        "light_dark_cycle": "NOT IN VIVO STUDY",
+        "temperature": "NOT IN VIVO STUDY",
+        "quality_of_water": "NOT IN VIVO STUDY",
+        "type_of_food": "NOT IN VIVO STUDY",
+        "access_to_food_and_water": "NOT IN VIVO STUDY",
+        "environmental_enrichment": "NOT IN VIVO STUDY",
+        "methods_for_fertilisation_collection_of_eggs": "NOT IN VIVO STUDY",
+        "other": "NA"
+      },
+      "cell_culture_conditions_in_vitro": {
+        "incubation_characteristics": {
+          "temperature": "37 degrees Celcius",
+          "co2_o2_conditions": "5 % CO2 / 20 % O2",
+          "humidity": "Relative humidity of 95%",
+          "other": "NA"
+        },
+        "state_of_cells_before_use": {
+          "viability": "Prior to seeding the viability PHH is measured with the trypan blue (0,4%) assay. Less than 30% of the cells should be trypan blue positive, indicative for disturbed cell membrane and thus cell death, which is automatically counted/quantified with the automated cell counter TC20 (BioRad).",
+          "quality_control": "NA",
+          "morphology": "confluent epithelial monolayer with cuboidal morphology",
+          "recommended_confluency_of_use": "PHH: 70-80% confluent.",
+          "other": "NA"
+        },
+        "culture_media": {
+          "use_of_serum": "None",
+          "use_of_antibiotics": "TORPEDO Antibiotic Mix (BioIVT)"
+        },
+        "growth_support_substrates": {
+          "use_of_feeder_cells": "None",
+          "use_of_matrixes_or_scaffolds": "Collagen I coated plates from cellware 96 well plate with lid (Corning), Catalogue: 359407."
+        }
+      }
+    },
+    "study_design": {
+      "three_rs_considerations": {
+        "three_rs_description": "NA"
+      },
+      "dose_selection": {
+        "dose_levels": "File Manifest: RH010_DAM_Metadata.txt",
+        "dose_intervals": "Single exposure of 24 hours for all test items."
+      },
+      "test_method_instruments_equipment_and_reagents": {
+        "commercial_source": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "manufacturers_instrument_model_identification": "NA",
+        "manufacturers_reagent_and_kit_information": "File Manifest: RH010_TERM_TestItem.xlsx",
+        "special_safety_handling_requirements": "NA"
+      },
+      "types_of_treatments": {
+        "controls": "DMSO 0.1% in medium: the DMSO concentration was standardized to 0.1% across all test items and used as a negative control. Medium: Cell culuture medium control was added as a negative control. MAQC: The MicroArray Quality Control (MAQC) was added to function as an RNA sequencin control. Tunicamycin: tunicamycin 10µM was added to every plate as a positive control for stress response induction.",
+        "pre_treatments": "NONE",
+        "acclimation": "6 hours after plating medium was replaces with maintenance medium. Cells were allowed to adjust for 24 hours before starting chemical exposure.",
+        "types_of_replicates": "in vitro studies, treatment of test item conditions (combination of chemical concentration and time) on cells was executed 3 times, divided over 3 separate experimental plates, i.e. 1 on each plate, which we called biological replicates. On each plate only 1 unique condition was tested for the test items, i.e. 1 technical replicate. For our negative controls, we had multiple technical replicates on each experimental plate."
+      },
+      "number_of_animals_samples_per_treatment": {
+        "biological_replicates": "File Manifest: RH010_DAM_Metadata.txt",
+        "technical_analytical_replicates": "File Manifest: RH010_DAM_Metadata.txt"
+      },
+      "statistical_design": {
+        "exposure_design": "We did not split concentrations of a single chemical between multiple plates.",
+        "sampling_schemes": "Samples were collected sequentially.",
+        "sample_blinding": "None"
+      },
+      "observations_examinations_during_treatment": {
+        "in_life_clinical_observations": "NOT IN VIVO STUDY",
+        "toxicokinetics": "NOT IN VIVO STUDY",
+        "histopathology_and_organ_weight": "NOT IN VIVO STUDY",
+        "clinical_chemistry_and_pathology_in_vivo": "NOT IN VIVO STUDY",
+        "reason_animals_removed": "NOT IN VIVO STUDY",
+        "cytological_analyses_in_vivo": "NOT IN VIVO STUDY",
+        "cytobiological_examinations_in_vitro": "None",
+        "other_biochemical_molecular_analyses": "None"
+      }
+    },
+    "treatment_conditions": {
+      "route_of_administration_in_vivo": "NOT IN VIVO STUDY",
+      "route_of_administration_in_vitro": "Addition of diluted chemical to cell culture medium.",
+      "housing_condition_modifications_in_vivo": "NOT IN VIVO STUDY",
+      "test_item_preparation": {
+        "dilution_in_vehicle": "DMSO soluable chemicals were dissolved in DMSO and stored at -80 degrees Celcius. Test item soluable in water were dissolved on the day of exposure directly in medium.",
+        "preparation_steps": "All test items were thawed at room temperature for 10 minutes prior to dilution. Chlorothalonil had to be vortexed well.",
+        "separation_steps": "NA",
+        "extraction_steps": "NA",
+        "storage_conditions": "NA",
+        "stability_during_storage": "NA",
+        "expiration_date": "NA",
+        "nominal_or_measured_concentrations": "NA",
+        "analytic_controls_on_measured_concentrations": "NA",
+        "dosing_solution_homogeneity": "NA"
+      },
+      "test_item_stability_reactivity": {
+        "stability_under_test_conditions": "NA",
+        "solubility_and_stability_in_solvent_vehicle": "NA",
+        "reactivity_with_solvent_vehicle_or_medium": "NA",
+        "impact_of_separation_and_extraction_steps": "NA"
+      },
+      "test_item_preparation_in_vivo": {
+        "formulation_diet_preparation_procedures": "NOT IN VIVO STUDY",
+        "test_atmosphere_generation_and_chamber_description": "NOT IN VIVO STUDY",
+        "achieved_concentration": "NOT IN VIVO STUDY",
+        "stability_and_homogeneity_of_preparation": "NOT IN VIVO STUDY",
+        "test_material_intake": "NOT IN VIVO STUDY"
+      },
+      "vehicle_description_and_delivery_volume": {
+        "identity_of_vehicle": "NOT IN VIVO STUDY",
+        "delivery_volume": "NOT IN VIVO STUDY",
+        "final_concentration_of_vehicle": "NOT IN VIVO STUDY",
+        "maximum_volume_of_liquid_administered": "NOT IN VIVO STUDY"
+      },
+      "exposure_schedule": {
+        "frequency_of_test_item_administration": "NOT IN VIVO STUDY",
+        "time_of_day_of_dosing_in_vivo": "NOT IN VIVO STUDY",
+        "time_of_dosing_after_seeding_in_vitro": "NOT IN VIVO STUDY",
+        "recovery_period": "NOT IN VIVO STUDY"
+      },
+      "housing_culture_condition_deviations": {
+        "temperature": "37 degrees Celcius",
+        "humidity": "Relative humidity of 95%",
+        "co2_percentage": "5% CO2 / 20% O2",
+        "ph": "7.5",
+        "availability_and_quality_of_nutrients": "NA",
+        "other": "NA"
+      }
+    },
+    "study_exit_and_sample_collection": {
+      "type_of_biological_sample": "in vitro 2D cell culture",
+      "study_exit_in_vivo": {
+        "anaesthetic_used": "NOT IN VIVO STUDY",
+        "analgesic_used": "NOT IN VIVO STUDY",
+        "method_of_euthanasia": "NOT IN VIVO STUDY",
+        "phenotypic_characteristics": "NOT IN VIVO STUDY",
+        "methods_used_for_collection_of_biological_samples": "NOT IN VIVO STUDY"
+      },
+      "study_exit_in_vitro": {
+        "collection_of_biological_material": "Cells were lysed using 100 µL BioClavis lysis buffer per well in a 96-well plate format.",
+        "cell_density_at_time_of_harvesting": "NA",
+        "growth_phase_stage": "NA",
+        "number_of_culture_passage": "NA",
+        "morphology": "NA",
+        "methods_used_for_collection_of_biological_samples": "Cell culture media was removed and cells were washed once with PBS. Cells were lysed for 10 minutes at 37 degress Celcius using 100 µL lysis buffer provided by Bioclavis of TempO-Seq analysis. Thereafter, the samples were stored at -80 degrees Celcius."
+      },
+      "sampling_vial": {
+        "type_of_vial_or_tube": "Samples were collected in the experimental plate where the cells were cultured.",
+        "chemicals_within_sample_tube": "None",
+        "chemicals_added_to_preserve_samples": "None"
+      },
+      "washing": {
+        "washing_solvents": "PBS",
+        "washing_procedure": "Rinse once with 100 uL PBS room temperature."
+      },
+      "quenching": {
+        "quench_solvent": "None",
+        "quenching_procedure": "None"
+      },
+      "pooling_of_samples": {
+        "sample_pooling_procedures": "None"
+      },
+      "sample_storage_and_transport": {
+        "post_sample_collection_handling": "Lysed samples were transferred from the flat-bottom experimental plate to a v-bottom plate. Thereby adding one more freeze-thaw cycle.",
+        "storage_temperature_and_duration": "Stored at -80 degrees Celcius.",
+        "transportation_method": "Transported on dry-ice.",
+        "number_of_freeze_thaw_cycles": "2"
+      },
+      "time_table": {
+        "treatments": "File Manifest: RH010_DAM_Metadata.txt",
+        "sample_collections": "File Manifest: RH010_DAM_Metadata.txt",
+        "time_since_last_dose_administered": "File Manifest: RH010_DAM_Metadata.txt",
+        "time_to_sample_extractions": "NA"
+      }
+    },
+    "sample_identification_codes": {
+      "lims": "NA",
+      "method_schema_for_assigning_unique_sample_codes": "Combination of experiment, biological replicate, plate, treatment, concentration level and technical replicate",
+      "metadata": "File Manifest: RH010_DAM_Metadata.txt"
+    },
+    "supporting_data_streams": {
+      "supporting_sources_of_data_or_information": "To assess cytotoxicity, supernatant was collected in a v-bottom plate at the 24-hour time point and stored at 4°C for up to two days. LDH leakage was analyzed following the manufacturer's protocol (Roche, LDH Cytotoxicity Detection Kit; Cat#11644793001). Samples exhibiting >20% cell death were not used for TempoSeq."
+    }
+  },
+  "daprm": [
+    {
+      "type": "RNASeqDAPRM",
+      "technology": {
+        "type_and_version_of_sequencing_platform": "Illumina NovaSeqX. While the NovaSeqX results in the maximum throughput at the time of writing, TempO-Seq libraries has been sequenced successfully on other platforms such as Illumina NovaSeq 6000 , Illumina NextSeq 500 and MiniSeq",
+        "size_and_type_of_sequencing": "Sequencing reads should be 50 nucleotides long and single-end.No additional filtering should be attempted on the produced sequencing reads. In particular, no quality or adapter trimming should be performed. If more then 50 nucleotides per read are sequenced, anything exceeding the first 50 nucleotides should be trimmed.",
+        "flow_cell_used": "MiniSeq: Illumina flow cell cat. number 15073184\nNextSeq 500: Illumina flow cell cat. number 20022408\nNovaSeq X Series 10B Reagent Kit (100 Cycle) cat. number 20085596",
+        "targeting_probe_annotation": "File Manifest: RH010_RNA-Seq_ProbeManifest.csv",
+        "library_type": "TempO-Seq library (double-stranded DNA)",
+        "purpose": "Targeted gene expression"
+      },
+      "transcriptomics_experimental_design": {
+        "rna_processing": {
+          "rna_extraction": {
+            "type_of_extracted_rna": "Not applicable",
+            "extraction_and_purification_techniques": "Not applicable",
+            "procedures_for_mrna_enrichment": "Not applicable",
+            "storage_conditions": "Stored at -80 degrees Celcius"
+          },
+          "quantification_and_qualification_of_rna": {
+            "tool_for_rna_assessment": "Nanodrop and QuBit. Both instruments are currently used at BioClavis. These can only be used on purifed RNA. For cell lysate, the minimum number of cells to be lysed should be met",
+            "rna_quality": "Nanodrop or QuBit can be used to asses the input with the former also returning a QC metrics",
+            "rna_quantity": "20mL of samples are required per well. A minimum of 70ng/mL is required for purifed RNA. Between 0.25 and 2M of cells are required for a cell lysate preparation"
+          }
+        },
+        "library_preparation": {
+          "library_preparation_applied": {
+            "manual_or_automated_system": "Manual preparation",
+            "fragmentation_strategy": "NA",
+            "probe_manifest": "File Manifest: RH010_RNA-Seq_ProbeManifest.csv",
+            "number_of_pcr_amplification_cycles": "25 (up to 30 should the sample have low imput)",
+            "targeting_probe_annealing_ligation_and_pcr_steps": "Probe annealing, ligation and PCR condions are described in the TempO-Seq Assay User Guide document. File Manifest: RH010_RNA-Seq_TempO-Seq_Assay_User_Guide.pdf",
+            "other": "NA"
+          }
+        },
+        "sample_pooling_protocol": {
+          "sample_pooling_occurred": "Yes",
+          "indexing_strategy": "2 8-nucleotide barcodes per sample (I7/I5) to be demultiplexed after library sequencing.",
+          "number_of_samples_pooled_per_sequencing_unit": "Up to 768 depending on the required sequencing depth",
+          "table_of_barcodes_assigned_to_each_sample": "Not required. The fastq files deliverd by BioClavis are already de-multiplexed"
+        },
+        "batch_processing_of_samples": {
+          "number_of_batches": "Tempo-Seq libraries are amplified using 96-well plates. For each plate, up to 90 samples can be processed and amplified. Number of batches will depend on the total number of samples to be processed and number of lanes necessary to meet the required sequencing depth.",
+          "number_of_samples_in_each_batch": "90",
+          "method_of_sample_assignment_to_batches": "Random"
+        },
+        "wet_lab_quality_control": {
+          "use_of_chip_based_electrophoresis": "NA",
+          "use_of_spike_in_controls": {
+            "type_of_spike_in_used": "Brain RNA and Universal RNA",
+            "amount_of_sequence_used": "2 replicates with a  concentration of 100ng/mL.",
+            "source_of_spike_in": "Brain RNA (BRR), Universal RNA (RNA)\n\nSupplier: Takara\nHuman: BBR 636530, URR 636690\nRat: BRR 636653, URR 636658\nMouse: BRR 636601, URR 636657",
+            "step_of_introduction": "During sample processing, before any step of the assay is performed"
+          },
+          "use_of_unique_molecular_identifiers": {
+            "type_of_umis": "NA",
+            "source_of_umis": "NA"
+          },
+          "other": "NONE"
+        },
+        "sequencing_quality_control_criteria": {
+          "quality_control_standard": {
+            "type_of_standard": "PhiX",
+            "source_of_standard": "Illumina PhiX Cat. Number FC-110-3001",
+            "quantity_used": "0.02"
+          },
+          "sequencing_quality_metrics": {
+            "number_of_clusters_passing_filtering": ">80%",
+            "average_quality_score": "Q30>90%",
+            "other": "NA"
+          }
+        }
+      },
+      "analysis_of_raw_data": {
+        "base_calling": {
+          "base_calling_software": {
+            "name_and_version": "bcl2fastq (version 2.20). Version 2.20 is the most recent version at the time of writing.",
+            "quality_score_version": "Phred33",
+            "other": "NA"
+          },
+          "output_files": {
+            "naming_convention": "NA",
+            "experimental_metadata_file": "File Manifest: RH010_DAM_Metadata.txt"
+          }
+        },
+        "availability_of_raw_data": {
+          "output_files": {
+            "name_of_public_repository": "Biostudies",
+            "accession_number": "S-RHER5",
+            "format_of_submitted_data": ".fastq"
+          }
+        },
+        "raw_data_filtering": {
+          "data_filtering_and_trimming": {
+            "list_of_samples_excluded_and_rationale": "NA",
+            "other": "NA"
+          }
+        },
+        "sequence_alignment": {
+          "alignment": {
+            "mapping_software": "STAR version 2.7.11b",
+            "mapping_parameters": "Number of mismatches=2\nInsertion penalty = -10000\nDeletion penalty = -10000",
+            "other_relevant_information": "NA"
+          }
+        },
+        "gene_quantification": {
+          "quantification": {
+            "source_and_version_of_software": "featureCounts version 2.0.1",
+            "accession_number": "Every file relative to a specific experiment should be called using the experimentID as a prefix , followed by an underscore and any additional information useful to identify the file, e.g. metadata.csv, count_table.csv, etc)",
+            "format_of_submitted_data": "Reads should be sumbitted in a fastq.gz format (e.g. a gzipped archive of the original fastq file generated by the base caller). Any tabular file should be submitted in \"comma separated value\" (CSV) format.",
+            "method_for_summarizing_transcript_or_probe_counts": "Raw counts of probes that were mapped to same gene symbol were added together",
+            "other": "NA"
+          }
+        }
+      },
+      "data_normalisation": {
+        "normalisation_of_raw_count": {
+          "normalisation_method_applied": "Count per million normalization per sample",
+          "package_and_version_used": "NA",
+          "factor_used_as_design": "NA",
+          "other": "NA"
+        }
+      },
+      "post_normalisation_data_filtering": {
+        "outlier_and_low_quality_data_removal": {
+          "outlier_identification_and_reason_for_removal": "We removed samples exhibiting less than 20% of the intended sequencing depth. We excluded individual replicates within a condition when their Pearson correlation to the mean of all replicates was less than 0.9.",
+          "thresholds": "Mentioned in 3.2.5.1.a.",
+          "processing_steps_where_exclusion_occurred": "Replicate correlation and total read count.",
+          "list_of_samples_excluded_and_justification": "File Manifest: RH010_RNA-Seq_SampleQC_removed.txt",
+          "other": "NA"
+        },
+        "specific_gene_filtering": {
+          "specific_gene_filtering": {
+            "low_read_count_filtering_step": "A relevance filter was applied to identify probes that did not have at least one CPM read count in each replicate per condition across all conditions.\nFor more information https://www.sciencedirect.com/science/article/pii/S0273230022000307",
+            "high_variation_among_replicates_filtering_step": "None",
+            "other_post_normalisation_gene_filtering_steps": "None"
+          }
+        }
+      },
+      "outputs": {
+        "output_and_supporting_files": [
+          {
+            "file": "RH010_RNA-Seq_Counts_per_gene_per_sample_raw.csv",
+            "label": "Raw counts per gene per sample"
+          },
+          {
+            "file": "RH010_RNA-Seq_SampleQC_removed.txt",
+            "label": "Samples removed in QC"
+          },
+          {
+            "file": "RH010_RNA-Seq_ProbeManifest.csv",
+            "label": "Probe manifest (supporting)"
+          },
+          {
+            "file": "RH010_RNA-Seq_BioClavis_Service_Report.pdf",
+            "label": "Sequencing service report (supporting)"
+          },
+          {
+            "file": "RH010_RNA-Seq_TempO-Seq_Assay_User_Guide.pdf",
+            "label": "Assay user guide (supporting)"
+          }
+        ]
+      }
+    }
+  ],
+  "darm": [
+    {
+      "type": "DAMDARM",
+      "inputs": {
+        "data_input": [
+          {
+            "file": "RH010_RNA-Seq_Counts_per_gene_per_sample_raw.csv",
+            "label": "Raw counts"
+          }
+        ],
+        "metadata_input": [
+          {
+            "file": "RH010_DAM_Metadata.txt",
+            "label": "Sample metadata"
+          }
+        ]
+      },
+      "software_documentation": {
+        "software": "File Manifest: RH010_DAM_RSessionInfoJSON.json",
+        "operating_system": "File Manifest: RH010_DAM_RSessionInfoJSON.json",
+        "additional_libraries_used": "File Manifest: RH010_DAM_RSessionInfoJSON.json",
+        "software_availability": "NA"
+      },
+      "contrasts": {
+        "contrasts": "File Manifest: RH010_DAM_Metadata.txt"
+      },
+      "assay_experimental_design": {
+        "group_sizes": "File Manifest: RH010_DAM_Metadata.txt",
+        "covariance": "NA",
+        "technical_replicates": "File Manifest: RH010_DAM_Metadata.txt"
+      },
+      "statistical_analysis": {
+        "statistical_approach": "A basic task in the analysis of count data from RNA-seq is the detection of differentially expressed genes. The count data are presented as a table which reports, for each sample, the number of sequence fragments that have been assigned to each gene. Analogous data also arise for other assay types, including comparative ChIP-Seq, HiC, shRNA screening, and mass spectrometry. An important analysis question is the quantification and statistical inference of systematic changes between conditions, as compared to within-condition variability. The package DESeq2 provides methods to test for differential expression by use of negative binomial generalized linear models; the estimates of dispersion and logarithmic fold changes incorporate data-driven prior distributions.\n\nInformation retrieved from https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html \nDeseq2 https://genomebiology.biomedcentral.com/articles/10.1186/s13059-014-0550-8",
+        "data_transformation": "The data has been transformed using count per million normalization. \n\nThe simplest approach to this normalization is to compute “reads per million” (RPM), alternatively called “counts per million” (CPM) or “features per million” (FPM)—this is the number of reads expected to align to the gene or other expression feature per 1 million reads, and is computed as xij = rij * 106 / Nj, where rij is the number of reads aligned to feature i in sample j and Nj is the total number of aligned reads for the whole sample\n\nInformation retrieved from https://pubmed.ncbi.nlm.nih.gov/35515009/",
+        "effects_models": "For each gene, we fit a generalized linear model (GLM) as follows:\n\nWe model read counts K ij as following a negative binomial distribution (sometimes also called a gamma-Poisson distribution) with mean μ ij and dispersion α i . The mean is taken as a quantity q ij , proportional to the concentration of cDNA fragments from the gene in the sample, scaled by a normalization factor s ij , i.e., μ ij =s ij q ij . For many applications, the same constant s j can be used for all genes in a sample, which then accounts for differences in sequencing depth between samples. To estimate these size factors, the DESeq2 package offers the median-of-ratios method already used in DESeq. However, it can be advantageous to calculate gene-specific normalization factors s ij to account for further sources of technical biases such as differing dependence on GC content, gene length or the like, using published methods and these can be supplied instead.\n\nInformation retrieved from https://genomebiology.biomedcentral.com/articles/10.1186/s13059-014-0550-8",
+        "modeling_inputs": "We use GLMs with a logarithmic link with design matrix elements x jr and coefficients β ir . In the simplest case of a comparison between two groups, such as treated and control samples, the design matrix elements indicate whether a sample j is treated or not, and the GLM fit returns coefficients indicating the overall expression strength of the gene and the log 2 fold change between treatment and control. The use of linear models, however, provides the flexibility to also analyze more complex designs, as is often useful in genomic studies.\n\nInformation retrieved from https://genomebiology.biomedcentral.com/articles/10.1186/s13059-014-0550-8 \n\nThe fitting proceeds as follows: standard maximum likelihood estimates for GLM coefficients (synonymous with \"beta\", \"log2 fold change\", \"effect size\") are calculated. Then, optionally, a zero-centered Normal prior distribution (betaPrior) is assumed for the coefficients other than the intercept.\n\nNote that this posterior log2 fold change estimation is now not the default setting for nbinomWaldTest, as the standard workflow for coefficient shrinkage has moved to an additional function link{lfcShrink}.\n\nFor calculating Wald test p-values, the coefficients are scaled by their standard errors and then compared to a standard Normal distribution. The results function without any arguments will automatically perform a contrast of the last level of the last variable in the design formula over the first level. The contrast argument of the results function can be used to generate other comparisons.\n\nThe Wald test can be replaced with the nbinomLRT for an alternative test of significance.\n\nNotes on the log2 fold change prior:\n\nThe variance of the prior distribution for each non-intercept coefficient is calculated using the observed distribution of the maximum likelihood coefficients. The final coefficients are then maximum a posteriori estimates using this prior (Tikhonov/ridge regularization). See below for details on the prior variance and the Methods section of the DESeq2 manuscript for more detail. The use of a prior has little effect on genes with high counts and helps to moderate the large spread in coefficients for genes with low counts.\n\nThe prior variance is calculated by matching the 0.05 upper quantile of the observed MLE coefficients to a zero-centered Normal distribution. In a change of methods since the 2014 paper, the weighted upper quantile is calculated using the wtd.quantile function from the Hmisc package (function has been copied into DESeq2 to avoid extra dependencies). The weights are the inverse of the expected variance of log counts, so the inverse of 1/mu-bar + alpha_tr using the mean of normalized counts and the trended dispersion fit. The weighting ensures that noisy estimates of log fold changes from small count genes do not overly influence the calculation of the prior variance. See estimateBetaPriorVar. The final prior variance for a factor level is the average of the estimated prior variance over all contrasts of all levels of the factor.\n\nWhen a log2 fold change prior is used (betaPrior=TRUE), then nbinomWaldTest will by default use expanded model matrices, as described in the modelMatrixType argument, unless this argument is used to override the default behavior. This ensures that log2 fold changes will be independent of the choice of reference level. In this case, the beta prior variance for each factor is calculated as the average of the mean squared maximum likelihood estimates for each level and every possible contrast. \n\nhttps://rdrr.io/bioc/DESeq2/man/nbinomWaldTest.html \n\nHypothesis tests for differential expression\n\nAfter GLMs are fit for each gene, one may test whether each model coefficient differs significantly from zero. DESeq2 reports the standard error for each shrunken LFC estimate, obtained from the curvature of the coefficient’s posterior (dashed lines in Figure 2D) at its maximum. For significance testing, DESeq2 uses a Wald test: the shrunken estimate of LFC is divided by its standard error, resulting in a z-statistic, which is compared to a standard normal distribution. (See Materials and methods for details.) The Wald test allows testing of individual coefficients, or contrasts of coefficients, without the need to fit a reduced model as with the likelihood ratio test, though the likelihood ratio test is also available as an option in DESeq2. The Wald test P values from the subset of genes that pass an independent filtering step, described in the next section, are adjusted for multiple testing using the procedure of Benjamini and Hochberg [21].\nAutomatic independent filtering\n\nDue to the large number of tests performed in the analysis of RNA-seq and other genome-wide experiments, the multiple testing problem needs to be addressed. A popular objective is control or estimation of the FDR. Multiple testing adjustment tends to be associated with a loss of power, in the sense that the FDR for a set of genes is often higher than the individual P values of these genes. However, the loss can be reduced if genes that have little or no chance of being detected as differentially expressed are omitted from the testing, provided that the criterion for omission is independent of the test statistic under the null hypothesis [22] (see Materials and methods). DESeq2 uses the average expression strength of each gene, across all samples, as its filter criterion, and it omits all genes with mean normalized counts below a filtering threshold from multiple testing adjustment. DESeq2 by default will choose a threshold that maximizes the number of genes found at a user-specified target FDR. In Figures 2A,B and 3, genes found in this way to be significant at an estimated FDR of 10% are depicted in red. Depending on the distribution of the mean normalized counts, the resulting increase in power can be substantial, sometimes making the difference in whether or not any differentially expressed genes are detected.\n\nhttps://genomebiology.biomedcentral.com/articles/10.1186/s13059-014-0550-8",
+        "bayesian_approaches": "NA",
+        "decision_criteria": "NA",
+        "other": "NA"
+      },
+      "outputs": {
+        "output_and_supporting_files": [
+          {
+            "file": "RH010_DAM_Output.txt",
+            "label": "Differential expression results"
+          },
+          {
+            "file": "RH010_DAM_RSessionInfoJSON.json",
+            "label": "R session info (supporting)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "BMDDARM",
+      "inputs": {
+        "data_input": [
+          {
+            "file": "RH010_BMD_BMDinput.txt",
+            "label": "BMD input data"
+          }
+        ],
+        "metadata_input": [
+          {
+            "file": "RH010_DAM_Metadata.txt",
+            "label": "Sample metadata"
+          }
+        ]
+      },
+      "software_documentation": {
+        "software": "BMDExpress 3",
+        "operating_system": "Windows 11",
+        "additional_libraries_used": "NA",
+        "software_availability": "Publicly available (free)"
+      },
+      "description_of_data_to_be_modelled": {
+        "dose_levels": "File Manifest: RH010_DAM_Metadata.txt",
+        "annotation_of_model_substrate_data": "Annotations were based on module annotations of PHH toxicogenomics map : https://txg-mapr.eu/",
+        "version_of_platform_annotation": "BioSpyder WT_Human_v2"
+      },
+      "pre_filtering_of_data": {
+        "statistical_test_performed": "Williams Trend Test",
+        "statistical_threshold_applied": "0.05",
+        "statistical_multiple_testing_correction_method": "Benjamini & Hochberb (FDR)",
+        "additional_statistical_test_parameters": "Number of permutations: 10,000",
+        "additional_filtering": "No fold change filters"
+      },
+      "benchmark_dose_modeling": {
+        "bmd_modeling_approach": "EPA BMDS Models",
+        "method_for_final_estimation_of_msd_bmd": "Median BMD of genes per module",
+        "list_of_models_fit_to_data": "Hill, Power, Linear, Polynomial (2, 3 parametric), and Exponential (3, 5 parametric)",
+        "model_averaging_approach": "NA",
+        "method_for_determining_bmr": "Standard deviation",
+        "benchmark_response_bmr_factor": "1.021",
+        "number_of_fitting_iterations": "NA",
+        "confidence_interval_of_bmd": "Software-derived BMDL and BMDU",
+        "power_parameter_restriction": "NA",
+        "variance_assumption": "Constant",
+        "model_selection": "Best BMD/BMDL < 20, Best BMDU/BMD < 20, Best BMDU/BMDL < 40, Best R² ≥ 0.7, BMD fit p-value > 0.1, Best BMD > 0.1 × minimum concentration, and Best BMD < maximum concentration",
+        "criteria_to_identify_extrapolated_models": "Best BMD > 0.1 × minimum concentration, and Best BMD < maximum concentration"
+      },
+      "determination_of_biological_entity_or_set_level_bmd_values": {
+        "biological_entity_or_set_annotation_used": "Gene modules (PHH TXG-MAPr)",
+        "msd_acceptance_criteria": "Module-level tPODs were defined as the median benchmark dose (BMD) of genes within each module that met the quality criteria specified in 4.3.5.11. Modules were retained only if at least three genes met these criteria and represented ≥ 20% of total module membership.",
+        "criteria_for_identification_of_active_biological_sets": "Modules had to meet the following quality criteria: ≥ 50% coverage, absolute eigengene score in at least one concentration ≥ 2, absolute eigengene score highest concentration > absolute eigengene score lowest concentration",
+        "method_of_estimating_set_bmd_bmdl_bmdu": "Module-level tPODs were defined as the median benchmark dose (BMD, BMDL and BMDU) of genes within each module that met the quality criteria specified in 4.3.5.11."
+      },
+      "outputs": {
+        "output_and_supporting_files": [
+          {
+            "file": "RH010_BMD_BMDoutput.txt",
+            "label": "BMD results"
+          }
+        ]
+      }
+    }
+  ],
+  "file_manifest": [
+    {
+      "file_description": "Chemical description",
+      "file_name": "RH010_TERM_TestItem.xlsx",
+      "md5_checksum": "NOG TOEVOEGEN!"
+    },
+    {
+      "file_description": "PHH pool metabolic competence",
+      "file_name": "RH010_BioIVT_PHH_characteristics.pdf"
+    },
+    {
+      "file_description": "Raw counts",
+      "file_name": "RH010_RNA-Seq_Counts_per_gene_per_sample_raw.csv"
+    },
+    {
+      "file_description": "Probe manifest",
+      "file_name": "RH010_RNA-Seq_ProbeManifest.csv"
+    },
+    {
+      "file_description": "BioClavis service report",
+      "file_name": "RH010_RNA-Seq_BioClavis_Service_Report.pdf"
+    },
+    {
+      "file_description": "TempO-Seq user guide",
+      "file_name": "RH010_RNA-Seq_TempO-Seq_Assay_User_Guide.pdf"
+    },
+    {
+      "file_description": "Removed samples QC",
+      "file_name": "RH010_RNA-Seq_SampleQC_removed.txt"
+    },
+    {
+      "file_description": "R session info",
+      "file_name": "RH010_DAM_RSessionInfoJSON.json"
+    },
+    {
+      "file_description": "DAM metadata",
+      "file_name": "RH010_DAM_Metadata.txt"
+    },
+    {
+      "file_description": "DAM output",
+      "file_name": "RH010_DAM_Output.txt"
+    },
+    {
+      "file_description": "BMD input",
+      "file_name": "RH010_BMD_BMDinput.txt"
+    },
+    {
+      "file_description": "BMD output",
+      "file_name": "RH010_BMD_BMDoutput.txt"
+    }
+  ]
+}

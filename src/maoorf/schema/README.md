@@ -45,16 +45,17 @@ src/maoorf/schema/
   - `term`: exactly one [`TERM`](modules/term.yaml) instance.
   - `daprm`: list of polymorphic [`DAPRM`](core/base.yaml) modules (`MicroarrayDAPRM`, `RNASeqDAPRM`, etc.).
   - `darm`: list of polymorphic [`DARM`](core/base.yaml) modules (`DAMDARM`, `MVADARM`, `BMDDARM`, `EBPDARM`, etc.).
-  - `file_manifest`: list of [`FileManifestEntry`](core/entities.yaml) records listing all data objects, scripts, and checksums.
+  - `file_manifest`: list of [`FileManifestEntry`](core/entities.yaml) records listing all data objects, scripts, and checksums. `file_name` is the identifier that module inputs and outputs refer to.
 
 ### 2. Core Definitions: `core/`
 - **`types.yaml`**: Defines LinkML custom scalar types, URI prefixes, and placeholder CURIE formats.
 - **`base.yaml`**:
-  - Abstract base class [`DAPRM`](core/base.yaml) with `type` designating polymorphic specialization.
+  - Abstract base class [`DAPRM`](core/base.yaml) with `type` designating polymorphic specialization, plus an optional `outputs` section. This section is a maoorf extension (annotation `oorf_extension`), because OORF 2023 has no outputs section in the DAPRMs; it lets the flow of data objects from a DAPRM into the DARMs be traced.
   - Abstract base class [`DARM`](core/base.yaml) with polymorphic `type`, plus common analysis slots `inputs` (range: `DARMInputs`) and `outputs` (range: `DARMOutputs`).
   - Common slot definitions shared across multiple modules (preventing ambiguous attribute collisions during generator execution).
 - **`entities.yaml`**:
   - [`FileManifestEntry`](core/entities.yaml): Tabular and file manifest tracking metadata (`file_name`, `file_description`, `md5_checksum`).
+  - [`DataObjectUsage`](core/entities.yaml): One item of `data_input`, `metadata_input` or `output_and_supporting_files`. It has a `file` (reference to a `FileManifestEntry.file_name`) and a `label` (the role of the file in this module). An item without `file` keeps free text that does not correspond to a File Manifest entry. JSON Schema and `linkml-validate` do not check that a `file` exists in the manifest; `maoorf.dataflow.check_references` does, and the tests run it on every valid example.
   - [`SoftwareDocumentation`](core/entities.yaml): Common software specifications (`software`, `operating_system`, `additional_libraries_used`, `software_availability`).
   - [`AssayExperimentalDesign`](core/entities.yaml): Experimental groupings, covariance notes, and replicate structure across assays.
 

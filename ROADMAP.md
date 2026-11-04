@@ -45,6 +45,7 @@ Goal: lossless, verbatim round-trip of any filled-in OORF 2023 workbook to JSON.
 Goal: one stable identifier per concept and per OORF element. Stage 1 JSON remains valid.
 
 1. **Collapse shared concepts**
+   - *Done for `data_input`, `metadata_input` and `output_and_supporting_files`* (together with Stage 3.4): their per-module `exact_mappings` were dropped; the section-level mappings on `inputs` / `outputs` remain.
    - The 12 slots that are already shared (`software`, `operating_system`, `additional_libraries_used`, `software_availability`, `inputs`, `outputs`, `data_input`, `metadata_input`, `output_and_supporting_files`, `group_sizes`, `covariance`, `technical_replicates`) drop their per-module `exact_mappings`. Module-specific guidance stays in `slot_usage` (it still shows in JSON Schema, Pydantic, SHACL and the class docs pages).
    - Do the same for `software_documentation` and `assay_experimental_design`, whose ranges have a common parent.
    - Domain-expert review of the 30 names that differ only in their mappings (e.g. `sex`, `strain`, `test_item_name`, `temperature`, `humidity`, `ph`, MS/NMR workflow fields): decide which are the same concept and should be shared.
@@ -63,9 +64,11 @@ Goal: one stable identifier per concept and per OORF element. Stage 1 JSON remai
 1. **Missing values**: `any_of: [<semantic type>, MissingValueEnum]` (e.g. NCIT *Unknown*, *Not Applicable*). The converter maps sentinels to enum values, and placeholders become an explicit "pending" state.
 2. **Conditional applicability**: add a `study_model_type` discriminator on TERM (in vivo, in vitro, …) and use LinkML `rules` to require the matching sections. At this point `recommended` can become `required` where the guidance mandates it. Note that template section 2.5.8 is wrongly flagged as in-vivo-only.
 3. **Module identity**: give each DAPRM and DARM instance an `id`.
-4. **File manifest as referential integrity**
-   - Make `file_name` an identifier, and make `data_input`, `metadata_input` and `output_and_supporting_files` multivalued references to `FileManifestEntry`.
-   - The converter flags free text it cannot resolve rather than guessing (EUT046 has 9 mismatches).
+4. **File manifest as referential integrity** (done)
+   - `file_name` is an identifier. `data_input`, `metadata_input` and `output_and_supporting_files` are lists of `DataObjectUsage` items, each with a `file` reference to a `FileManifestEntry` and a `label` for its role in the module. In an OORF 2023 workbook cell these are written as `label: file, label: file`.
+   - The converter resolves only exact File Manifest names and keeps everything else verbatim as label-only items, with a warning (7 items in EUT046).
+   - DAPRMs get an optional `outputs` section as a maoorf extension, so that the flow from a DAPRM into the DARMs can be traced.
+   - `python -m maoorf.dataflow` checks the references and renders the flow as a Mermaid diagram (see `tests/data/valid/OORF-RH010.json` and `docs/dataflow-rh010.md`).
 5. **SSRM**: keep section 1.1 (study identifiers). First add SSRM ↔ TERM consistency checks; later generate the SSRM summary from TERM, DAPRM and DARM instead of storing duplicated data.
 
 ## Stage 4 — Typed values and vocabularies

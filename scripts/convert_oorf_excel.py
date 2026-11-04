@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -37,6 +39,41 @@ def prune_empty(obj: Any) -> Any:
     if isinstance(obj, list):
         return [prune_empty(x) for x in obj if prune_empty(x) not in (None, {}, [])]
     return obj
+
+
+FILE_MANIFEST_PREFIX = re.compile(r"^\s*File Manifest\s*:\s*", re.IGNORECASE)
+ITEM_SEPARATOR = re.compile(r",\s+|;\s+|\s+and\s+")
+
+
+def parse_data_objects(text: str | None, manifest_names: set[str], context: str = "") -> list[dict[str, str]]:
+    """Parse a data input / metadata input / output cell into a list of DataObjectUsage dicts.
+
+    The cell is split into items at ", ", "; " and " and ". Each item is either "<file>" or "<label>: <file>",
+    optionally prefixed with "File Manifest:". An item becomes {"file": ..., "label": ...} only if the file name
+    exactly matches a File Manifest entry. Anything else is kept verbatim as {"label": <item text>} and reported,
+    so that nothing is guessed and nothing is lost.
+    """
+    if text is None:
+        return []
+    items: list[dict[str, str]] = []
+    for part in ITEM_SEPARATOR.split(FILE_MANIFEST_PREFIX.sub("", text)):
+        part = part.strip()
+        if not part:
+            continue
+        label, sep, name = part.partition(": ")
+        if not sep:
+            label, name = "", part
+        name = FILE_MANIFEST_PREFIX.sub("", name).strip()
+        if name in manifest_names:
+            items.append({"file": name, "label": label.strip()} if label.strip() else {"file": name})
+        else:
+            items.append({"label": part})
+            if part.upper() not in SENTINELS:
+                print(f"WARNING {context}: no File Manifest entry for {part!r}; kept as label only", file=sys.stderr)
+    return items
+
+
+SENTINELS = {"NA", "N/A", "NONE", "UNKNOWN"}
 
 
 def parse_ssrm(ws: openpyxl.worksheet.worksheet.Worksheet) -> dict[str, Any]:
@@ -536,14 +573,15 @@ def parse_daprm_rna_seq(ws: openpyxl.worksheet.worksheet.Worksheet) -> dict[str,
     })
 
 
-def parse_darm_dam(ws: openpyxl.worksheet.worksheet.Worksheet) -> dict[str, Any]:
+def parse_darm_dam(ws: openpyxl.worksheet.worksheet.Worksheet, manifest_names: set[str]) -> dict[str, Any]:
     """Parse the DARM - DAM sheet."""
     r = lambda row: get_row_input(ws, row, 4)
+    files = lambda row: parse_data_objects(r(row), manifest_names, f"DAM row {row}")
     return prune_empty({
         "type": "DAMDARM",
         "inputs": {
-            "data_input": r(6),
-            "metadata_input": r(7),
+            "data_input": files(6),
+            "metadata_input": files(7),
         },
         "software_documentation": {
             "software": r(8),
@@ -569,19 +607,20 @@ def parse_darm_dam(ws: openpyxl.worksheet.worksheet.Worksheet) -> dict[str, Any]
             "other": r(25),
         },
         "outputs": {
-            "output_and_supporting_files": r(27),
+            "output_and_supporting_files": files(27),
         },
     })
 
 
-def parse_darm_mva(ws: openpyxl.worksheet.worksheet.Worksheet) -> dict[str, Any]:
+def parse_darm_mva(ws: openpyxl.worksheet.worksheet.Worksheet, manifest_names: set[str]) -> dict[str, Any]:
     """Parse the DARM - MVA sheet."""
     r = lambda row: get_row_input(ws, row, 4)
+    files = lambda row: parse_data_objects(r(row), manifest_names, f"MVA row {row}")
     return prune_empty({
         "type": "MVADARM",
         "inputs": {
-            "data_input": r(6),
-            "metadata_input": r(7),
+            "data_input": files(6),
+            "metadata_input": files(7),
         },
         "statistical_software": {
             "software": r(8),
@@ -624,19 +663,20 @@ def parse_darm_mva(ws: openpyxl.worksheet.worksheet.Worksheet) -> dict[str, Any]
             "citations_to_literature": r(41),
         },
         "outputs": {
-            "output_and_supporting_files": r(43),
+            "output_and_supporting_files": files(43),
         },
     })
 
 
-def parse_darm_bmd(ws: openpyxl.worksheet.worksheet.Worksheet) -> dict[str, Any]:
+def parse_darm_bmd(ws: openpyxl.worksheet.worksheet.Worksheet, manifest_names: set[str]) -> dict[str, Any]:
     """Parse the DARM - BMD sheet."""
     r = lambda row: get_row_input(ws, row, 4)
+    files = lambda row: parse_data_objects(r(row), manifest_names, f"BMD row {row}")
     return prune_empty({
         "type": "BMDDARM",
         "inputs": {
-            "data_input": r(6),
-            "metadata_input": r(7),
+            "data_input": files(6),
+            "metadata_input": files(7),
         },
         "software_documentation": {
             "software": r(8),
@@ -677,7 +717,7 @@ def parse_darm_bmd(ws: openpyxl.worksheet.worksheet.Worksheet) -> dict[str, Any]
             "method_of_estimating_set_bmd_bmdl_bmdu": r(39),
         },
         "outputs": {
-            "output_and_supporting_files": r(41),
+            "output_and_supporting_files": files(41),
         },
     })
 
@@ -717,12 +757,14 @@ def convert_workbook(xlsx_path: Path) -> dict[str, Any]:
     SSRM, TERM and File Manifest must be present; DAPRM and DARM sheets are parsed only if the workbook contains them.
     """
     wb = openpyxl.load_workbook(xlsx_path, data_only=True)
+    file_manifest = parse_file_manifest(wb["File Manifest"])
+    manifest_names = {entry["file_name"] for entry in file_manifest if "file_name" in entry}
     oorf_instance: dict[str, Any] = {
         "ssrm": parse_ssrm(wb["SSRM"]),
         "term": parse_term(wb["TERM"]),
         "daprm": [parse(wb[name]) for name, parse in DAPRM_PARSERS.items() if name in wb.sheetnames],
-        "darm": [parse(wb[name]) for name, parse in DARM_PARSERS.items() if name in wb.sheetnames],
-        "file_manifest": parse_file_manifest(wb["File Manifest"]),
+        "darm": [parse(wb[name], manifest_names) for name, parse in DARM_PARSERS.items() if name in wb.sheetnames],
+        "file_manifest": file_manifest,
     }
     return oorf_instance
 

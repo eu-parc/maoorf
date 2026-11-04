@@ -468,8 +468,16 @@
     {
       "type": "DAMDARM",
       "inputs": {
-        "data_input": "EUT046_countdata_raw_minLowSampleSize_minLowCpmProbe_NewGenesymbols.csv",
-        "metadata_input": "EUT046_metadata_minLowSampleSize.csv"
+        "data_input": [
+          {
+            "file": "EUT046_countdata_raw_minLowSampleSize_minLowCpmProbe_NewGenesymbols.csv"
+          }
+        ],
+        "metadata_input": [
+          {
+            "file": "EUT046_metadata_minLowSampleSize.csv"
+          }
+        ]
       },
       "software_documentation": {
         "software": "R https://cran.r-project.org/bin/windows/base/ \nR studio https://posit.co/download/rstudio-desktop",
@@ -494,14 +502,29 @@
         "other": "NA"
       },
       "outputs": {
-        "output_and_supporting_files": "EUT046_expression_long.csv and BMD_data_expression_wide_dose_timepoint4.txt/BMD_data_expression_wide_dose_timepoint8.txt/BMD_data_expression_wide_dose_timepoint16.txt/BMD_data_expression_wide_dose_timepoint24.txt/BMD_data_expression_wide_dose_timepoint48.txt/BMD_data_expression_wide_dose_timepoint72.txt"
+        "output_and_supporting_files": [
+          {
+            "label": "EUT046_expression_long.csv"
+          },
+          {
+            "file": "BMD_data_expression_wide_dose_timepoint4.txt/BMD_data_expression_wide_dose_timepoint8.txt/BMD_data_expression_wide_dose_timepoint16.txt/BMD_data_expression_wide_dose_timepoint24.txt/BMD_data_expression_wide_dose_timepoint48.txt/BMD_data_expression_wide_dose_timepoint72.txt"
+          }
+        ]
       }
     },
     {
       "type": "MVADARM",
       "inputs": {
-        "data_input": "...",
-        "metadata_input": "NA"
+        "data_input": [
+          {
+            "label": "..."
+          }
+        ],
+        "metadata_input": [
+          {
+            "label": "NA"
+          }
+        ]
       },
       "statistical_software": {
         "software": "TXG-MAPr",
@@ -531,14 +554,33 @@
         "citations_to_literature": "NA"
       },
       "outputs": {
-        "output_and_supporting_files": "TXG-MAPr output: TXG_MAPr_hRPTECTERT1_module_overview_20231215_110148, Adjusted for BMD analysis:  BMD_data_TXGmodulescores_wide_dose_timepoint4.txt/BMD_data_TXGmodulescores_wide_dose_timepoint8.txt/BMD_data_TXGmodulescores_wide_dose_timepoint16.txt/BMD_data_TXGmodulescores_wide_dose_timepoint24.txt/BMD_data_TXGmodulescores_wide_dose_timepoint48.txt/BMD_data_TXGmodulescores_wide_dose_timepoint72.txt"
+        "output_and_supporting_files": [
+          {
+            "label": "TXG-MAPr output: TXG_MAPr_hRPTECTERT1_module_overview_20231215_110148"
+          },
+          {
+            "file": "BMD_data_TXGmodulescores_wide_dose_timepoint4.txt/BMD_data_TXGmodulescores_wide_dose_timepoint8.txt/BMD_data_TXGmodulescores_wide_dose_timepoint16.txt/BMD_data_TXGmodulescores_wide_dose_timepoint24.txt/BMD_data_TXGmodulescores_wide_dose_timepoint48.txt/BMD_data_TXGmodulescores_wide_dose_timepoint72.txt",
+            "label": "Adjusted for BMD analysis"
+          }
+        ]
       }
     },
     {
       "type": "BMDDARM",
       "inputs": {
-        "data_input": "Gene expression data: EUT046_expression_wide_dose_timepoint4.txt/EUT046_expression_wide_dose_timepoint8.txt/EUT046_expression_wide_dose_timepoint16.txt/EUT046_expression_wide_dose_timepoint24.txt/EUT046_expression_wide_dose_timepoint48.txt/EUT046_expression_wide_dose_timepoint72.txt, TXG module eigengene score data:",
-        "metadata_input": "EUT046_metadata_minLowSampleSize.csv"
+        "data_input": [
+          {
+            "label": "Gene expression data: EUT046_expression_wide_dose_timepoint4.txt/EUT046_expression_wide_dose_timepoint8.txt/EUT046_expression_wide_dose_timepoint16.txt/EUT046_expression_wide_dose_timepoint24.txt/EUT046_expression_wide_dose_timepoint48.txt/EUT046_expression_wide_dose_timepoint72.txt"
+          },
+          {
+            "label": "TXG module eigengene score data:"
+          }
+        ],
+        "metadata_input": [
+          {
+            "file": "EUT046_metadata_minLowSampleSize.csv"
+          }
+        ]
       },
       "software_documentation": {
         "software": "BMDExpress2",
@@ -579,7 +621,18 @@
         "method_of_estimating_set_bmd_bmdl_bmdu": "Median"
       },
       "outputs": {
-        "output_and_supporting_files": "William Trend Test output: EUT046_williamstrendtest_output.txt, BMD output genes: EUT046_BMDExpress_output.bm2, BMD output modules: EUT046_BMDExpress_TXGmodules_output.bm2"
+        "output_and_supporting_files": [
+          {
+            "label": "William Trend Test output: EUT046_williamstrendtest_output.txt"
+          },
+          {
+            "label": "BMD output genes: EUT046_BMDExpress_output.bm2"
+          },
+          {
+            "file": "EUT046_BMDExpress_TXGmodules_output.bm2",
+            "label": "BMD output modules"
+          }
+        ]
       }
     }
   ],

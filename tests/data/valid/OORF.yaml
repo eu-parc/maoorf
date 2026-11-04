@@ -15,10 +15,21 @@ daprm:
 darm:
   - type: BMDDARM
     inputs:
-      data_input: EUT046_expression_wide_dose_timepoint4.txt
-      metadata_input: EUT046_metadata_minLowSampleSize.csv
+      data_input:
+        - file: EUT046_expression_wide_dose_timepoint4.txt
+          label: Gene expression data
+      metadata_input:
+        - file: EUT046_metadata_minLowSampleSize.csv
     outputs:
-      output_and_supporting_files: EUT046_BMDExpress_output.bm2
+      output_and_supporting_files:
+        - file: EUT046_BMDExpress_output.bm2
+          label: BMD output genes
 file_manifest:
   - file_description: Experiment metadata
     file_name: EUT046_metadata_final.csv
+  - file_description: Gene expression data at 4 h
+    file_name: EUT046_expression_wide_dose_timepoint4.txt
+  - file_description: Metadata of the samples used in the analysis
+    file_name: EUT046_metadata_minLowSampleSize.csv
+  - file_description: BMDExpress output for genes
+    file_name: EUT046_BMDExpress_output.bm2

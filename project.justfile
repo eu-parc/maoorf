@@ -16,6 +16,11 @@ gen-sssom:
     mkdir -p project/sssom
     uv run gen-sssom {{source_schema_path}} -o project/sssom/{{schema_name}}.sssom.tsv
 
+# Render the data flow of the RH010 example as a Mermaid page in docs/
+[group('model development')]
+gen-dataflow:
+    uv run python -m maoorf.dataflow tests/data/valid/OORF-RH010.json --mentions -o docs/dataflow-rh010.md
+
 # Add SSSOM artifact to the distribution schema directory (docs/schema/)
 _add-artifacts: gen-sssom
     -mkdir -p {{distrib_schema_path}}
